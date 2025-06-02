@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Kezdőlap</title>
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+</head>
+<body>
+<h1>Üdvözöllek az Áruházban!</h1>
+<p>Jelentkezz be az admin felület eléréséhez.</p>
+
+<form th:action="@{/login}" method="post">
+    <label>Felhasználónév:</label>
+    <input type="text" name="username" required>
+    <label>Jelszó:</label>
+    <input type="password" name="password" required>
+    <button type="submit">Bejelentkezés</button>
+</form>
+</body>
+</html>

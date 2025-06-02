@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+</head>
+<body>
+<h1>Admin Panel</h1>
+
+<h2>Termékek kezelése</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Név</th>
+        <th>Raktáron</th>
+        <th>Ár</th>
+        <th>Műveletek</th>
+    </tr>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.id}"></td>
+        <td th:text="${product.nev}"></td>
+        <td>
+            <form th:action="@{/admin/updateStock}" method="post">
+                <input type="hidden" name="id" th:value="${product.id}">
+                <input type="number" name="newStock" th:value="${product.raktaron}">
+                <button type="submit">Módosítás</button>
+            </form>
+        </td>
+        <td th:text="${product.ar}"></td>
+        <td>
+            <a th:href="@{/admin/delete/{id}(id=${product.id})}" onclick="return confirm('Biztosan törölni szeretnéd?');">🗑️ Törlés</a>
+        </td>
+    </tr>
+</table>
+
+<h3>Új termék hozzáadása</h3>
+<form th:action="@{/admin/add}" method="post">
+    <input type="text" name="nev" placeholder="Termék neve" required>
+    <input type="number" name="raktaron" placeholder="Raktáron lévő mennyiség" required>
+    <input type="number" name="ar" placeholder="Ár" required>
+    <button type="submit">Hozzáadás</button>
+</form>
+
+<a href="/logout">Kijelentkezés</a>
+</body>
+</html>
