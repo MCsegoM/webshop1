@@ -1,22 +1,33 @@
 package com.csego.webshop.controller;
 
-import ch.qos.logback.core.model.Model;
+import com.csego.webshop.entity.Product;
 import com.csego.webshop.service.ProductService;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
+
     private final ProductService productService;
 
     public AdminController(ProductService productService) {
         this.productService = productService;
     }
 
-    @GetMapping
+    @GetMapping("")
     public String adminDashboard(Model model) {
-        return "admin";
+        List<Product> products = productService.getAllProducts();
+        model.addAttribute("products", products);
+        return "admin"; // templates/admin.html
+    }
+
+    @PostMapping("/addProduct")
+    public String createNewProduct(@ModelAttribute Product product) {
+        productService.saveProduct(product);
+        return "redirect:/admin";
     }
 }

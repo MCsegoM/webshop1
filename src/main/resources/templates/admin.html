@@ -1,46 +1,51 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Admin Panel</title>
-    <link rel="stylesheet" type="text/css" href="/styles.css">
+    <meta charset="UTF-8">
+    <title>Admin - Termékkezelés</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        h1, h2 { color: #333; }
+        input { margin: 5px 0; padding: 6px; width: 200px; }
+        button { padding: 6px 12px; }
+    </style>
 </head>
 <body>
-<h1>Admin Panel</h1>
 
-<h2>Termékek kezelése</h2>
+<h1>Admin - Termékek kezelése</h1>
+
+<!-- 🔹 TERMÉKLISTA -->
+<h2>Terméklista</h2>
 <table>
+    <thead>
     <tr>
         <th>ID</th>
         <th>Név</th>
+        <th>Ár (Ft)</th>
         <th>Raktáron</th>
-        <th>Ár</th>
-        <th>Műveletek</th>
     </tr>
+    </thead>
+    <tbody>
+    <!-- A product lista a modelből kerül beolvasásra -->
     <tr th:each="product : ${products}">
         <td th:text="${product.id}"></td>
         <td th:text="${product.nev}"></td>
-        <td>
-            <form th:action="@{/admin/updateStock}" method="post">
-                <input type="hidden" name="id" th:value="${product.id}">
-                <input type="number" name="newStock" th:value="${product.raktaron}">
-                <button type="submit">Módosítás</button>
-            </form>
-        </td>
         <td th:text="${product.ar}"></td>
-        <td>
-            <a th:href="@{/admin/delete/{id}(id=${product.id})}" onclick="return confirm('Biztosan törölni szeretnéd?');">🗑️ Törlés</a>
-        </td>
+        <td th:text="${product.raktaron}"></td>
     </tr>
+    </tbody>
 </table>
 
-<h3>Új termék hozzáadása</h3>
-<form th:action="@{/admin/add}" method="post">
-    <input type="text" name="nev" placeholder="Termék neve" required>
-    <input type="number" name="raktaron" placeholder="Raktáron lévő mennyiség" required>
-    <input type="number" name="ar" placeholder="Ár" required>
+<!-- 🔹 ÚJ TERMÉK HOZZÁADÁSA -->
+<h2>Új termék hozzáadása</h2>
+<form th:action="@{/admin/addProduct}" method="post">
+    <label>Név:<br><input type="text" name="nev" required /></label><br>
+    <label>Ár (Ft):<br><input type="number" name="ar" required /></label><br>
+    <label>Raktáron:<br><input type="number" name="raktaron" required /></label><br><br>
     <button type="submit">Hozzáadás</button>
 </form>
 
-<a href="/logout">Kijelentkezés</a>
 </body>
 </html>

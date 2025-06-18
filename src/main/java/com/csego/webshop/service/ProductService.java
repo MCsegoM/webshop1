@@ -3,6 +3,7 @@ package com.csego.webshop.service;
 import com.csego.webshop.entity.Product;
 import com.csego.webshop.repository.ProductRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,12 +24,13 @@ public class ProductService {
         productRepository.save(product);
     }
 
-    // 🗑️ Törlés ID alapján
+    // Törlés ID alapján
     public void deleteProduct(Long id) {
         productRepository.deleteById(id);
     }
 
-    // 🛠️ Módosítás raktáron lévő mennyiség
+    // Módosítás raktáron lévő mennyiség
+    @PostMapping("/api/post")
     public void updateStock(Long id, int newStock) {
         Optional<Product> productOpt = productRepository.findById(id);
         if (productOpt.isPresent()) {

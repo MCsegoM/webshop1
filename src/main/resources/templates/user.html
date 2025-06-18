@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Termékkezelés</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        h1, h2 { color: #333; }
+        input { margin: 5px 0; padding: 6px; width: 200px; }
+        button { padding: 6px 12px; }
+    </style>
+</head>
+<body>
+<h2>Terméklista</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Név</th>
+        <th>Ár (Ft)</th>
+        <th>Raktáron</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.id}"></td>
+        <td th:text="${product.nev}"></td>
+        <td th:text="${product.ar}"></td>
+        <td th:text="${product.raktaron}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>

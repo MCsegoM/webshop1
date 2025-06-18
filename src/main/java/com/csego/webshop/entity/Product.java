@@ -7,6 +7,7 @@ import jakarta.persistence.Id;
 
 @Entity
 public class Product {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -14,6 +15,11 @@ public class Product {
     private int raktaron;
     private int ar;
 
+    // Alapértelmezett (no-argument) konstruktor, amely kötelező JPA entitásoknak
+    public Product() {
+    }
+
+    // Paraméteres konstruktor
     public Product(String nev, int raktaron, int ar) {
         this.nev = nev;
         this.raktaron = raktaron;

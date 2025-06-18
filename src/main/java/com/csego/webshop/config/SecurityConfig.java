@@ -12,22 +12,25 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/admin/**").hasRole("ADMIN")
-                .requestMatchers("/").permitAll()
-                .anyRequest().authenticated()
-        ).formLogin(login -> login
-                .loginPage("/login")
-                .successHandler((request, response, authentication) -> {
-                    if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {
-                        response.sendRedirect("/admin");
-                    } else {
-                        response.sendRedirect("/dashboard");
-                    }
-                })
-        ).logout(logout -> logout.logoutSuccessUrl("/"));
+        http
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/user/**").hasRole("USER")
+                        .requestMatchers("/", "/login", "/css/**", "/js/**").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .formLogin(form -> form
+                        .loginPage("/login")  // egyedi login oldal, ha elkészítetted (templates/login.html)
+                        .successHandler(new LoginSuccessHandler()) // egyedi success handler
+                        .permitAll()
+                )
+                .logout(logout -> logout
+                        .logoutSuccessUrl("/")  // kijelentkezés után a kezdőlapra visz
+                        .permitAll()
+                );
 
         return http.build();
     }
